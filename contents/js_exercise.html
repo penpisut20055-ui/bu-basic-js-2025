@@ -74,16 +74,33 @@
 
     <script>
         function resetInput(){
-            document.getElementById('txtFirstname').value = '';
-            document.getElementById('txtLastname').value = '';
+            document.getElementById('txtFirstname').value ='';
+            document.getElementById('txtLastname').value ='';
         }
-
-        function add(){
+        function Addname(){
             let firstname = document.getElementById('txtFirstname').value;
-            let lastname = document.getElementById('txtlastname').value;
+            let lastname = document.getElementById('txtLastname').value;
+            if (firstname === '' || lastname === '')
+            alert('Please enter firstname and lastname again.')
+            let tbody = document.querySelector('Table tbody')
+            let Newrow = document.createElement('tr')
+            let tdfirstname = document.createElement('td')
+            tdfirstname.textContent = firstname
+            let tdlastname = document.createElement('td')
+            tdlastname.textContent = lastname
+            Newrow.appendChild(tdfirstname)
+            Newrow.appendChild(tdlastname)
+            tbody.appendChild(Newrow)
+            document.getElementById('txtFirstname').value;
+            document.getElementById('txtLastname').value;
+            console.log('test')
         }
-    </script>
-
+        function resetTable() {
+            let tbody = document.querySelector('table tbody');
+            tbody.innerHTML = '';
+    }
+</script>
+ 
 </body>
-
+ 
 </html>
